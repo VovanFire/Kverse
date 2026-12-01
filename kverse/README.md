@@ -1,86 +1,63 @@
 # KVERSE — K-pop Digital Experience
 
-Премиальный портал о K-pop: тёмная роскошь, cyberpunk и glassmorphism,
-кинематографичные анимации и «карта индустрии» как сигнатурный интерактивный
-элемент. Сделан по проектной спецификации (см. `KVERSE_Project_Specification.docx`
-и `Составление_текстов.docx`).
+A premium K-pop portal featuring dark luxury, cyberpunk, and glassmorphism aesthetics, cinematic animations, and an interactive "Industry Map" as its signature element. Built according to the project specification (see `KVERSE_Project_Specification.docx` and `Составление_текстов.docx`).
 
-## Стек
+## Tech Stack
 
-React 18 · Vite · TypeScript · Tailwind CSS · React Router · Zustand ·
-GSAP · Framer Motion · Three.js · Lenis (smooth scroll)
+React 18 · Vite · TypeScript · Tailwind CSS · React Router · Zustand · GSAP · Framer Motion · Three.js · Lenis (smooth scroll)
 
-## Запуск в WebStorm
+## Running in WebStorm
 
-1. **Открыть проект**: `File → Open...` → выбрать папку `kverse`.
-2. WebStorm сам предложит установить зависимости — согласитесь, либо
-   выполните вручную в терминале WebStorm (`Alt+F12`):
-
+1. **Open the project**: `File → Open...` → select the `kverse` folder.
+2. WebStorm will prompt you to install dependencies — accept it, or run it manually in the WebStorm terminal (`Alt+F12`):
    ```bash
    npm install
    ```
-
-3. Запустить dev-сервер:
-
+3. Start the dev server:
    ```bash
    npm run dev
    ```
-
-   Либо через встроенный **npm-таб** WebStorm (правая панель `npm`) —
-   дважды кликните по скрипту `dev`. Проект откроется на
-   `http://localhost:5173`.
-
-4. **Сборка для продакшена**:
-
+   Alternatively, use WebStorm's built-in **npm tool window** (right-hand `npm` panel) and double-click the `dev` script. The project will open at `http://localhost:5173`.
+4. **Build for production**:
    ```bash
    npm run build
    npm run preview
    ```
 
-### Требования
-- Node.js 18+ (рекомендуется 20 LTS)
+### Prerequisites
+- Node.js 18+ (20 LTS recommended)
 - npm 9+
 
-## Структура проекта
+## Project Structure
 
-```
+```text
 src/
   components/
-    layout/     — Header, Footer, Layout (роутинг + переходы страниц)
-    ui/         — переиспользуемые карточки, кнопки, GlowCard (hover 3D-tilt)
-    home/       — секции главной: Hero (Three.js), карта индустрии и т.д.
-  pages/        — все 19 страниц из спецификации
-  data/         — демо-данные (вымышленные айдолы/группы/компании)
-  store/        — Zustand: избранное (persist в localStorage), настройки
-  lib/          — хелперы выборки данных, хук Lenis
-  router/       — конфигурация React Router
+    layout/ — Header, Footer, Layout (routing + page transitions)
+    ui/     — reusable cards, buttons, GlowCard (hover 3D-tilt)
+    home/   — homepage sections: Hero (Three.js), Industry Map, etc.
+  pages/    — all 19 pages from the specification
+  data/     — demo data (fictional idols/groups/companies)
+  store/    — Zustand: favorites (persisted in localStorage), settings
+  lib/      — data fetching helpers, Lenis hook
+  router/   — React Router configuration
 ```
 
-## Что уже реализовано
+## What's Already Implemented
 
-- Полный роутинг по всем страницам из спецификации: Главная, Айдолы, Группы,
-  Компании, Новости, Камбэки, Дебюты, Награды, Альбомы, Концерты, Поиск,
-  Избранное, Настройки, О проекте + профили айдола/группы/компании.
-- Дизайн-система: палитра, типографика (Space Grotesk + Inter), неоновые
-  градиенты — согласно ТЗ.
-- Hero-экран с WebGL-частицами (Three.js) и GSAP-анимацией появления текста.
-- Плавный скролл (Lenis), переходы между страницами и hover-анимации карточек
-  (Framer Motion).
-- «Карта индустрии» — интерактивная SVG-схема связей компаний и групп
-  (сигнатурный элемент главной страницы).
-- Избранное с сохранением в localStorage через Zustand.
-- Мгновенный клиентский поиск по айдолам/группам/компаниям.
-- Каталог наполнен реальными компаниями и группами: **HYBE** (BTS, TOMORROW
-  X TOGETHER), **SM Entertainment** (aespa, Red Velvet), **YG Entertainment**
-  (BLACKPINK, BABYMONSTER), **JYP Entertainment** (ITZY, Stray Kids) —
-  45 артистов с проверенными через открытые источники именами, датами
-  рождения, позициями и принадлежностью к группе/компании.
-- Фотографии артистов заменены градиентными заглушками — реальные снимки
-  не используются, чтобы не нарушать авторские права.
+- Full routing across all pages from the specification: Home, Idols, Groups, Companies, News, Comebacks, Debuts, Awards, Albums, Concerts, Search, Favorites, Settings, About + individual Idol/Group/Company profiles.
+- Design system: color palette, typography (Space Grotesk + Inter), and neon gradients — strictly per the technical specification.
+- Hero screen with WebGL particles (Three.js) and GSAP text reveal animations.
+- Smooth scrolling (Lenis), page transitions, and card hover animations (Framer Motion).
+- "Industry Map" — an interactive SVG diagram showing connections between companies and groups (signature homepage element).
+- Favorites persisted in `localStorage` via Zustand.
+- Instant client-side search across idols, groups, and companies.
+- Catalog populated with real companies and groups: **HYBE** (BTS, TOMORROW X TOGETHER), **SM Entertainment** (aespa, Red Velvet), **YG Entertainment** (BLACKPINK, BABYMONSTER), **JYP Entertainment** (ITZY, Stray Kids) — 45 artists with names, birth dates, positions, and group/company affiliations verified via open sources.
+- Artist photos are replaced with gradient placeholders — real images are omitted to avoid copyright infringement.
 
-## Следующие шаги (по роадмапу ТЗ)
+## Next Steps (per Technical Specification Roadmap)
 
-- Подключить реальный backend (Supabase/Firebase) вместо `src/data/*.ts`.
-- Cloudinary для изображений/видео вместо градиентных плейсхолдеров.
-- SSR/SSG для SEO и PWA offline-режим (service worker).
-- Автотесты (Vitest + Testing Library).
+- Connect a real backend (Supabase/Firebase) to replace `src/data/*.ts`.
+- Integrate Cloudinary for images/videos instead of gradient placeholders.
+- Implement SSR/SSG for SEO and PWA offline mode (service worker).
+- Add automated tests (Vitest + Testing Library).
