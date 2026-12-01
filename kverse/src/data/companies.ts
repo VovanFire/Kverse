@@ -1,0 +1,48 @@
+import type { Company } from '@/types';
+
+export const companies: Company[] = [
+  {
+    id: 'hybe',
+    name: 'HYBE',
+    founder: 'Бан Си-хёк',
+    founded: '2005',
+    headquarters: 'Сеул, Йонсан-гу',
+    bio: 'HYBE (изначально Big Hit Entertainment) — один из крупнейших музыкальных холдингов Кореи, объединяющий несколько лейблов, включая Belift Lab. Дом BTS, TXT и ENHYPEN.',
+    groupIds: ['bts', 'txt', 'enhypen'],
+    idolIds: [],
+    cover: 'from-neon-violet to-neon-blue',
+  },
+  {
+    id: 'sm',
+    name: 'SM Entertainment',
+    founder: 'Ли Су-ман',
+    founded: '1995',
+    headquarters: 'Сеул',
+    bio: 'SM Entertainment — одна из компаний-основателей современной K-pop индустрии, пионер системы подготовки айдолов. Дом aespa и Red Velvet.',
+    groupIds: ['aespa', 'red-velvet'],
+    idolIds: [],
+    cover: 'from-neon-pink to-neon-violet',
+  },
+  {
+    id: 'yg',
+    name: 'YG Entertainment',
+    founder: 'Ян Хён-сок',
+    founded: '1996',
+    headquarters: 'Сеул, Мапо-гу',
+    bio: 'YG Entertainment известна артистами с сильным хип-хоп ДНК и продюсерским почерком. Дом BLACKPINK и BABYMONSTER.',
+    groupIds: ['blackpink', 'babymonster'],
+    idolIds: [],
+    cover: 'from-neon-blue to-neon-violet',
+  },
+  {
+    id: 'jyp',
+    name: 'JYP Entertainment',
+    founder: 'Пак Чин-ён',
+    founded: '1997',
+    headquarters: 'Сеул, Каннам-гу',
+    bio: 'JYP Entertainment основана продюсером Пак Чин-ёном и известна вниманием к вокальному тренингу и самостоятельной работе артистов над музыкой. Дом ITZY и Stray Kids.',
+    groupIds: ['itzy', 'stray-kids'],
+    idolIds: [],
+    cover: 'from-neon-blue to-neon-pink',
+  },
+];
